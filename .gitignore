@@ -1,0 +1,33 @@
+# Dependencies
+.dart_tool/
+.packages
+.pub-cache/
+.pub/
+build/
+*.iml
+.idea/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+**/google-services.json
+**/GoogleService-Info.plist
+
+# Supabase
+supabase/.temp/
+supabase/.branches/
+
+# OS / editor
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+*.swp
+*~
+
+# Node (if admin uses it later)
+node_modules/
+dist/
+.next/
