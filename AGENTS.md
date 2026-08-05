@@ -13,7 +13,7 @@
 |---------|--------|
 | Staff POS + Customer | **Flutter แอปเดียว** แบ่ง UI ตาม role (`staff` / `customer`) |
 | แพลตฟอร์มแอป | **iOS + Android** ทั้งคู่ |
-| Admin | **เว็บ** (Flutter Web หรือ Next.js) |
+| Admin | **เว็บ Next.js** หลังบ้าน |
 | Backend | **Supabase** (Auth + DB + Storage) |
 | ชำระเงิน | PromptPay QR สร้างเอง + สลิป + ยืนยันด้วยคน |
 | การส่งมอบ | **ครบรอบเดียว** — ไม่แบ่งเฟส / ไม่ทำ MVP แยก |

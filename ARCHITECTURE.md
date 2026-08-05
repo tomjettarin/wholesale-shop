@@ -10,7 +10,7 @@
 | ส่วน | เทคโนโลยี | เหตุผล |
 |------|-----------|--------|
 | แอปมือถือ | **Flutter** | โค้ดชุดเดียวออก iOS + Android, เหมาะ POS บนแท็บเล็ต |
-| หลังบ้านเว็บ | **Flutter Web** หรือ **Next.js** | แนะนำเริ่ม **Flutter Web** ใช้สกิล/โมเดลข้อมูลชุดเดียวกับแอป — ถูกและเร็ว |
+| หลังบ้านเว็บ | **Next.js** | แอดมินตาราง/รายงานบนเดสก์ท็อปทำง่าย แยกจากแอปมือถือชัด |
 | Backend | **Supabase** (Postgres + Auth + Storage + Edge Functions) | มี DB, login, เก็บสลิป, API พร้อม ฟรีทียร์ใช้เริ่มได้ |
 | แจ้งเตือน | **Firebase Cloud Messaging (FCM)** | ฟรี ใช้กับ Flutter ง่าย |
 | พิมพ์ใบเสร็จ | **Bluetooth thermal printer** + package ใน Flutter | ไม่ต้องมีพิมพ์คลาวด์แพง |
@@ -21,8 +21,8 @@
 ```
 ┌─────────────────┐     ┌─────────────────┐
 │  Flutter App    │     │  Admin (Web)    │
-│  staff/customer │     │  Flutter Web /  │
-│  iOS + Android  │     │  Next.js        │
+│  staff/customer │     │  Next.js        │
+│  iOS + Android  │     │                 │
 └────────┬────────┘     └────────┬────────┘
          │                       │
          └───────────┬───────────┘
@@ -50,8 +50,8 @@
 - ถ่าย/อัปโหลดสลิป: กล้องเครื่อง → อัปโหลดขึ้น Supabase Storage
 
 ### 2.2 หลังบ้าน
-- **ตัวเลือก A (แนะนำถ้าทีมเล็ก):** Flutter Web — UI admin ในโปรเจกต์เดียวกันหรือ package ร่วม
-- **ตัวเลือก B:** Next.js + Supabase client — ดีถ้าต้องการตาราง/รายงานบนเดสก์ท็อปหนัก ๆ
+- **ล็อกแล้ว: Next.js (React)** + Supabase client
+- รันบนเว็บ (คอม / แท็บเล็ต) — ไม่ใส่หลังบ้านในแอปมือถือ
 
 ### 2.3 Supabase ทำหน้าที่อะไร
 - **Auth:** staff / customer / admin (ใช้ role ใน `app_metadata` หรือตาราง `profiles`)
@@ -81,7 +81,7 @@
 | บัญชี Google Play | Google | **$25 ครั้งเดียว** | ขึ้น Play Store |
 | LINE Login | LINE Developers | **ฟรี** | ต้องสร้าง LINE Login channel |
 | โดเมนหลังบ้าน | Namecheap / ของไทย | **~300–600 บาท/ปี** | เช่น `admin.ร้านxxx.com` |
-| Hosting หน้า Admin (ถ้าแยกจาก Supabase) | **Cloudflare Pages / Vercel** | **ฟรี** ระดับเริ่มต้น | Flutter Web หรือ Next.js |
+| Hosting หน้า Admin (ถ้าแยกจาก Supabase) | **Vercel** | **ฟรี** ระดับเริ่มต้น | Next.js |
 | Push แจ้งเตือน | **FCM** | **ฟรี** | |
 
 ### 3.2 Hardware (ลูกค้าร้านซื้อเอง — ไม่ใช่ค่า dev รายเดือน)
@@ -97,7 +97,7 @@
 | รายการ | ผู้ให้บริการตัวอย่าง | ค่าใช้จ่าย | เมื่อไหร่ค่อยใช้ |
 |--------|----------------------|------------|------------------|
 | ตรวจสลิปอัตโนมัติ | SlipOK / EasySlip | ตามครั้ง / แพ็ก | พอออเดอร์เยอะ คนยืนยันไม่ทัน |
-| SMS OTP | ThaiBulkSMS / Twilio | ~0.3–1 บาท/ข้อความ | ถ้าลูกค้าไม่ยอมใช้ LINE + รหัสผ่าน |
+| SMS OTP | **ThaiBulkSMS** (แพ็ก ~฿1,500/ปี) + Supabase Send SMS Hook | ~฿1,500/ปี ตามแพ็ก | ล็อกใช้กับ Phone Auth OTP (สมัคร / ลืมพาส) |
 | ส่งอีเมลใบเสร็จ | Resend / Supabase | ฟรีทียร์มีจำกัด | ถ้าต้องการอีเมล |
 | สำรองข้อมูลนอก | Supabase backup บน Pro | รวมใน Pro | เมื่อขึ้นโปร |
 
@@ -139,7 +139,7 @@
 1. เลข PromptPay ของร้าน (พร้อมเพย์ส่วนบุคคล / ร้านค้า)
 2. รุ่นเครื่องพิมพ์ใบเสร็จ (ทดสอบ Bluetooth กับ Flutter ก่อนปิดสcope)
 3. จะขึ้น App Store / Play Store เอง หรือติดตั้งหน้าร้านแบบ sideload/TestFlight ก่อน
-4. Admin ใช้ Flutter Web หรือ Next.js
+4. Admin ใช้ **Next.js** (ล็อกแล้ว)
 5. เริ่มยืนยันสลิปด้วยคน — ไม่ซื้อ API ตรวจสลิปจนกว่าจะจำเป็น
 
 ---

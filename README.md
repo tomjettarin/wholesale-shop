@@ -21,14 +21,22 @@ wholesale-shop/
   supabase/       # migrations, config
   apps/
     mobile/       # Flutter (staff + customer)
-    admin/        # หลังบ้านเว็บ (ภายหลัง)
+    admin/        # หลังบ้าน Next.js + Supabase
 ```
 
 ## Setup เร็ว
 
 1. อ่าน `docs/SPEC.md` + `docs/ARCHITECTURE.md`
-2. มีโปรเจกต์ Supabase Free แล้วใส่ค่าใน `.env` (ดู `.env.example`)
-3. (ถัดไป) สร้างแอป Flutter ใน `apps/mobile`
+2. มีโปรเจกต์ Supabase + รัน schema แล้ว
+3. แอปมือถือ:
+
+```bash
+export PATH="$HOME/development/flutter/bin:$PATH"
+cd apps/mobile
+flutter run
+```
+
+สร้าง user ทดสอบใน Supabase Auth แล้วตั้ง `profiles.role` = `staff` หรือ `customer`
 
 ## สแตกที่ล็อก
 
